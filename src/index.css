@@ -1,0 +1,209 @@
+:root{
+  --sidebar-width: 84px;
+  --red: #e53935; /* kerak bo'lsa o'zgartiring */
+  --accent: #ff7a00;
+  --bg: #f6f6f6;
+}
+
+*{box-sizing: border-box;}
+html,body,#root{height:100%;margin:0;font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+.app{
+  display:flex;
+  min-height:100vh;
+  background:var(--bg);
+}
+
+/* Sidebar */
+.sidebar{
+  width:100px;
+  background:#eee7e7;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:12px 8px;
+  /* qizil chegarasi o'ngga */
+  /* border-right:4px solid var(--red); */
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:100;
+}
+
+/* Har bir item */
+.sidebar-list{
+  display:flex;
+  flex-direction:column;
+ gap: 5px;
+  margin-top:14px;
+  width:100%;
+  align-items:center;
+  padding-left:4px;
+}
+.sidebar-item{
+  width:70px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  border-radius:12px;
+  transition: all .15s ease;
+  color:#333;
+  background:transparent;
+  border:1px solid transparent;
+}
+.sidebar-item .label{
+  font-size:11px;
+  margin-top:6px;
+  text-align:center;
+  color:#333;
+}
+
+/* active / hover */
+.sidebar-item:hover{
+  background:rgba(229,57,53,0.06);
+  transform:translateX(2px);
+  border-color:rgba(229,57,53,0.12);
+}
+.sidebar-item.active{
+  background:rgb(39, 149, 22);
+  color:white;
+  box-shadow: 0 6px 18px rgba(229,57,53,0.12);
+}
+
+/* layout: content to the right of sidebar */
+.layout{
+  margin-left:var(--sidebar-width);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* Main content */
+.main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+}
+
+/* Main inner card (bo'sh o'rta) */
+.main-card{
+  width:100%;
+  max-width:1300px;
+  min-height:100vh;
+  /* background:white; */
+  /* border-radius:12px; */
+  /* box-shadow:0 6px 18px rgba(15,15,15,0.06); */
+  display:flex;
+  /* align-items:center; */
+  justify-content:center;
+  color:#666;
+  font-size:18px;
+}
+
+/* Footer */
+.footer{
+  height:64px;
+  /* border-top:4px solid var(--red); */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:white;
+}
+.footer .text{ color:#666; font-size:14px; }
+
+/* small screens */
+@media (max-width:720px){
+  .sidebar{ width:64px; }
+  .layout{ margin-left:64px; }
+  .sidebar-item{ width:48px;height:48px; }
+}
+/* Settings panel styles */
+.settings-panel{
+  width: 260px;
+  background: #fff;
+  border-right: 1px solid #eee;
+  padding: 12px;
+  position: fixed;
+  left: var(--sidebar-width); /* sidebar ga qaramay joylashadi */
+  top: 0;
+  bottom: 0;
+  z-index: 90;
+  overflow-y: auto;
+}
+
+.settings-list{ display:flex; flex-direction:column; gap:6px; }
+
+.settings-group-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  color:#333;
+  user-select:none;
+}
+.settings-children{ padding-left:8px; display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+
+.settings-item{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  color:#444;
+}
+.settings-item:hover{ background: rgba(0,0,0,0.03); transform: translateX(4px); }
+.settings-item.active{ background: rgba(255,122,0,0.08); color: #ff7a00; font-weight:600; }
+
+/* Agar sidebar fixed bo'lsa, layout margin-left ni sozlash kerak */
+.layout{
+  margin-left: calc(var(--sidebar-width) + 0px); /* + settings width kiritamiz dinamika bilan */
+}
+
+/* Agar settings panel ko'rsatilsa, layout-ga left offset qo'shish: */
+/* Buni JS/CSS bilan dynamic qilish ham mumkin; hali minimal qoida */
+.has-settings .layout { margin-left: calc(var(--sidebar-width) + 260px); }
+:root{
+  --sidebar-width: 84px;
+  --settings-width: 260px;
+}
+
+/* Settings panel */
+.settings-panel{
+  width: var(--settings-width);
+  background: #fff;
+  border-right: 1px solid #eee;
+  padding: 12px;
+  position: fixed;
+  left: var(--sidebar-width);
+  top: 0;
+  bottom: 0;
+  z-index: 90;
+  overflow-y: auto;
+}
+
+/* layout ni surish: app elementga has-settings qo'shilganda */
+.app.has-settings .layout {
+  margin-left: calc(var(--sidebar-width) + var(--settings-width));
+}
+
+/* agar settings yo'q bo'lsa oddiy layout */
+.app .layout {
+  margin-left: var(--sidebar-width);
+  transition: margin-left .15s ease;
+}
+
+/* Settings item styling */
+.settings-list{ display:flex; flex-direction:column; gap:6px; }
+.settings-group-title{ display:flex; align-items:center; gap:10px; padding:10px; border-radius:8px; cursor:pointer; }
+.settings-children{ padding-left:8px; display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+.settings-item{ display:flex; gap:10px; align-items:center; padding:8px 10px; border-radius:8px; cursor:pointer; color:#444; }
+.settings-item:hover{ background: rgba(0,0,0,0.03); transform: translateX(4px); }
+.settings-item.active{ background: rgba(255,122,0,0.08); color: #ff7a00; font-weight:600; }
